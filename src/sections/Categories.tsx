@@ -1,10 +1,29 @@
 import { lazy, Suspense, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { MessageCircle, ArrowUpRight } from "lucide-react";
 import { categories, waLink, type Category } from "../data/site";
-import { staggerContainer, fadeUp, viewportOnce } from "../lib/motion";
 import { useIsMobile } from "../lib/useIsMobile";
 import SectionHeading from "../components/SectionHeading";
+
+/**
+ * Cada card revela a si mesmo ao entrar na viewport (com leve stagger por
+ * índice). Antes o reveal ficava no container do grid inteiro — que no mobile
+ * é ~4× mais alto que a tela, então o limite `amount: 0.3` (30% do container
+ * visível) NUNCA era atingido e os cards ficavam invisíveis (tela preta) na
+ * produção. Revelar por card mantém o elemento-alvo pequeno e confiável.
+ */
+const cardReveal: Variants = {
+  hidden: { opacity: 0, y: 34 },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1],
+      delay: (i % 4) * 0.06,
+    },
+  }),
+};
 
 // R3F carregado sob demanda (só quando um card é focado no desktop)
 const JarCanvas = lazy(() => import("../components/three/JarCanvas"));
@@ -30,7 +49,7 @@ function StaticJar({ accent }: { accent: string }) {
   );
 }
 
-function CategoryCard({ cat }: { cat: Category }) {
+function CategoryCard({ cat, index }: { cat: Category; index: number }) {
   const [hover, setHover] = useState(false);
   const isMobile = useIsMobile();
   const accent = cat.accent ? "#b8ff2e" : "#23e0a4";
@@ -38,7 +57,11 @@ function CategoryCard({ cat }: { cat: Category }) {
 
   return (
     <motion.article
-      variants={fadeUp}
+      custom={index}
+      variants={cardReveal}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       className="glass group relative flex flex-col overflow-hidden rounded-card p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-glow-sm"
@@ -101,17 +124,11 @@ export default function Categories() {
           subtitle="Passe o mouse nos potes para vê-los em 3D. Clique para consultar preço e disponibilidade no WhatsApp."
         />
 
-        <motion.div
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-        >
-          {categories.map((cat) => (
-            <CategoryCard key={cat.slug} cat={cat} />
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {categories.map((cat, i) => (
+            <CategoryCard key={cat.slug} cat={cat} index={i} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
