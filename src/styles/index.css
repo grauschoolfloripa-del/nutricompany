@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS — Nutri Company (dark premium / neon)
+   ============================================================ */
+:root {
+  --bg: #0a0a0b;
+  --surface: #141416;
+  --surface-2: #1b1c1f;
+
+  /* Cor primária energética: verde-limão neon */
+  --primary: #b8ff2e;
+  --primary-dim: #93cc1f;
+  --primary-glow: rgba(184, 255, 46, 0.45);
+
+  /* Secundária de apoio para gradientes/glows quentes */
+  --secondary: #23e0a4;
+
+  --edge: rgba(255, 255, 255, 0.08);
+  --text: #f4f5f2;
+  --text-dim: #9a9b98;
+}
+
+* {
+  border-color: var(--edge);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis controla o scroll */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--primary);
+  color: #0a0a0b;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2b2e;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3b3e;
+}
+
+/* ============================================================
+   UTILITÁRIOS DE COMPONENTE
+   ============================================================ */
+@layer components {
+  .display {
+    font-family: "Anton", "Archivo", Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+  }
+
+  .glass {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.015)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--edge);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 28px var(--primary-glow);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 will-change-transform;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #0a0a0b;
+    box-shadow: 0 0 0 0 var(--primary-glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 40px -8px var(--primary-glow);
+  }
+  .btn-ghost {
+    @apply glass text-text;
+  }
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 0 30px -10px var(--primary-glow);
+  }
+
+  .section {
+    @apply relative w-full;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary;
+  }
+
+  /* Grain/noise texture overlay */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Gradiente radial reutilizável para glows de fundo */
+.glow-radial {
+  background: radial-gradient(
+    60% 60% at 50% 40%,
+    var(--primary-glow) 0%,
+    transparent 70%
+  );
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
