@@ -7,3 +7,9 @@ dist
 
 # build info
 tsconfig.tsbuildinfo
+
+# vídeo-fonte original (duplicado de public/videos)
+source-videos/
+
+# grafo do graphify (fora do repo por enquanto)
+graphify-out/
