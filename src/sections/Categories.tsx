@@ -110,8 +110,9 @@ function CategoryCard({ cat, index }: { cat: Category; index: number }) {
 
 export default function Categories() {
   return (
-    <section id="categorias" className="section relative py-24 sm:py-32">
-      <div className="glow-radial pointer-events-none absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 opacity-20" />
+    <section id="categorias" className="section relative overflow-x-clip py-24 sm:py-32">
+      {/* max-w-full evita que o brilho (700px) vaze a largura da tela no mobile */}
+      <div className="glow-radial pointer-events-none absolute left-1/2 top-0 h-[400px] w-[700px] max-w-full -translate-x-1/2 opacity-20" />
       <div className="container-x">
         <SectionHeading
           center
